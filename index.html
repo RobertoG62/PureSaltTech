@@ -5,13 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>דו"ח עומק: טכנולוגיות שטיפה נגדית למלח נתרן כלורי</title>
     
-    <!-- Libraries -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Noto+Sans+Hebrew:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Libraries and fonts, all served from this site. They used to come from
+         four third parties on every load. chart.js was requested with no
+         version at all, so the code running here could change without this
+         repo changing; it is pinned to 4.5.1. -->
+    <link rel="stylesheet" href="assets/css/tailwind.css">
+    <link rel="stylesheet" href="assets/fonts/fonts.css">
+    <script src="vendor/chart.js"></script>
+    <script src="vendor/plotly.min.js"></script>
 
     <style>
         /* Base Styles */
@@ -96,6 +97,7 @@
 
 </head>
 <body class="overflow-x-hidden">
+<main>
 
     <!-- Navigation -->
     <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 shadow-sm">
@@ -135,19 +137,19 @@
                     <div class="text-3xl mb-2">💎</div>
                     <div class="text-sm text-stone-500 font-medium">יעד טוהר תעשייתי</div>
                     <div class="text-3xl font-bold text-stone-900 group-hover:text-blue-600 transition">99.95%</div>
-                    <p class="text-xs text-stone-400 mt-2">דרישה קריטית לתעשיית הכלור-אלקלי</p>
+                    <p class="text-xs text-stone-600 mt-2">דרישה קריטית לתעשיית הכלור-אלקלי</p>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 hover:border-blue-300 transition cursor-pointer group">
                     <div class="text-3xl mb-2">💧</div>
                     <div class="text-sm text-stone-500 font-medium">יעילות מים (Wash Ratio)</div>
                     <div class="text-3xl font-bold text-stone-900 group-hover:text-blue-600 transition">0.4 - 0.6</div>
-                    <p class="text-xs text-stone-400 mt-2">יחס נפח תמלחת לנפח גבישים</p>
+                    <p class="text-xs text-stone-600 mt-2">יחס נפח תמלחת לנפח גבישים</p>
                 </div>
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 hover:border-blue-300 transition cursor-pointer group">
                     <div class="text-3xl mb-2">📉</div>
                     <div class="text-sm text-stone-500 font-medium">הפחתת זיהומים (ממוצע)</div>
                     <div class="text-3xl font-bold text-stone-900 group-hover:text-blue-600 transition">>90%</div>
-                    <p class="text-xs text-stone-400 mt-2">הסרת מגנזיום וסולפטים בשטיפה אחת</p>
+                    <p class="text-xs text-stone-600 mt-2">הסרת מגנזיום וסולפטים בשטיפה אחת</p>
                 </div>
             </div>
         </div>
@@ -156,7 +158,7 @@
     <!-- Context Intro Block -->
     <section class="py-12 px-4 max-w-4xl mx-auto">
         <div class="bg-white border-r-4 border-blue-500 p-6 shadow-sm rounded-l-lg">
-            <h3 class="text-xl font-bold mb-2 text-stone-800">הקשר ומטרת הדו"ח</h3>
+            <h2 class="text-xl font-bold mb-2 text-stone-800">הקשר ומטרת הדו"ח</h2>
             <p class="text-stone-600 leading-relaxed">
                 תהליך השטיפה הנגדנית הוא הלב הפועם של מפעלי עיבוד המלח המודרניים. בניגוד לשטיפה רגילה, כאן תמיסת השטיפה (Brine) זורמת בכיוון הפוך לכיוון נפילת המלח. מנגנון זה ממקסם את הפרשי הריכוזים (Mass Transfer Driving Force) ומאפשר הרחקת זיהומים מסיסים שנלכדו על פני הגביש. חלק זה של האפליקציה מיועד להמחיש את הפיזיקה שמאחורי התהליך ואת הנתונים הקריטיים לתכנון המערכת.
             </p>
@@ -178,14 +180,14 @@
                         <li class="flex items-start">
                             <span class="bg-blue-100 text-blue-800 p-2 rounded-lg ml-3 text-xl">🔄</span>
                             <div>
-                                <h4 class="font-bold text-stone-800">החלפת המעטפת (Displacement)</h4>
+                                <h3 class="font-bold text-stone-800">החלפת המעטפת (Displacement)</h3>
                                 <p class="text-sm text-stone-600">התמלחת הטהורה דוחקת את התמלחת המזוהמת ("הליקר") המקיפה את הגבישים.</p>
                             </div>
                         </li>
                         <li class="flex items-start">
                             <span class="bg-blue-100 text-blue-800 p-2 rounded-lg ml-3 text-xl">⚖️</span>
                             <div>
-                                <h4 class="font-bold text-stone-800">מיון הידראולי (Classification)</h4>
+                                <h3 class="font-bold text-stone-800">מיון הידראולי (Classification)</h3>
                                 <p class="text-sm text-stone-600">הזרם העולה סוחף איתו חלקיקים דקים מאוד וזיהומים קלים, בעוד גבישי המלח הכבדים שוקעים.</p>
                             </div>
                         </li>
@@ -204,7 +206,7 @@
                     <div class="absolute top-4 right-4 bg-white/80 px-3 py-1 rounded text-xs font-bold text-red-600 border border-red-200 z-10">כניסת מלח גולמי (מזוהם)</div>
                     <div class="absolute bottom-4 left-4 bg-white/80 px-3 py-1 rounded text-xs font-bold text-blue-600 border border-blue-200 z-10">כניסת תמלחת טהורה</div>
                     <div class="absolute top-4 left-4 bg-white/80 px-3 py-1 rounded text-xs font-bold text-red-600 border border-red-200 z-10">יציאת תמלחת מלוכלכת</div>
-                    <div class="absolute bottom-4 right-4 bg-white/80 px-3 py-1 rounded text-xs font-bold text-green-600 border border-green-200 z-10">יציאת מלח נקי</div>
+                    <div class="absolute bottom-4 right-4 bg-white/80 px-3 py-1 rounded text-xs font-bold text-green-700 border border-green-200 z-10">יציאת מלח נקי</div>
 
                     <!-- The Column -->
                     <div class="w-1/2 mx-auto h-full bg-white border-x-4 border-stone-300 relative overflow-hidden" id="simulationColumn">
@@ -227,7 +229,7 @@
                         </div>
                     </div>
                     
-                    <div class="absolute top-1/2 right-10 text-stone-400 text-center text-sm transform -translate-y-1/2">
+                    <div class="absolute top-1/2 right-10 text-stone-600 text-center text-sm transform -translate-y-1/2">
                         <div class="font-bold">אזור הערבוב</div>
                         <div class="text-xs">החלפת יונים</div>
                     </div>
@@ -250,7 +252,7 @@
                 <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
                     <h3 class="text-lg font-bold text-stone-800 mb-4">פרמטרים לתהליך</h3>
                     
-                    <label class="block text-sm font-medium text-stone-600 mb-2">סימולציית יחס שטיפה (Wash Ratio)</label>
+                    <label for="ratioSlider" class="block text-sm font-medium text-stone-600 mb-2">סימולציית יחס שטיפה (Wash Ratio)</label>
                     <input type="range" id="ratioSlider" min="0.1" max="1.0" step="0.1" value="0.5" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer mb-4 accent-blue-600">
                     <div class="flex justify-between text-xs text-stone-500 mb-6">
                         <span>0.1 (חסכוני)</span>
@@ -260,11 +262,11 @@
 
                     <div class="space-y-4">
                         <div class="p-3 bg-stone-50 rounded border border-stone-100">
-                            <span class="block text-xs text-stone-400">רמת מגנזיום צפויה (ppm)</span>
+                            <span class="block text-xs text-stone-600">רמת מגנזיום צפויה (ppm)</span>
                             <span id="magnesiumOutput" class="text-xl font-bold text-stone-800">--</span>
                         </div>
                         <div class="p-3 bg-stone-50 rounded border border-stone-100">
-                            <span class="block text-xs text-stone-400">אובדן מלח (Dissolution Loss)</span>
+                            <span class="block text-xs text-stone-600">אובדן מלח (Dissolution Loss)</span>
                             <span id="saltLossOutput" class="text-xl font-bold text-red-600">--</span>
                         </div>
                     </div>
@@ -361,9 +363,12 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-stone-900 text-stone-400 py-8 text-center text-sm">
+</main>
+    <footer class="bg-stone-900 text-stone-300 py-8 text-center text-sm">
         <p>נוצר באמצעות מנוע מחקר עומק וניתוח נתונים | 2025</p>
+            <p class="policy-links"><a href="privacy.html">מדיניות פרטיות</a> · <a href="terms.html">תנאי שימוש</a> · <a href="accessibility.html">הצהרת נגישות</a></p>
     </footer>
+<style>.policy-links{margin-top:12px;font-size:.85rem;line-height:1.9}.policy-links a{color:#93c5fd;text-decoration:underline;margin:0 3px}</style>
 
     <!-- JavaScript Logic -->
     <script>
